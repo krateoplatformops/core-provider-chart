@@ -218,3 +218,7 @@ cdc:
     HOME: /tmp # home should be set to /tmp or any other writable directory to avoid permission issues with helm https://github.com/helm/helm/issues/8038
     COMPOSITION_CONTROLLER_DEBUG: "false"
     COMPOSITION_CONTROLLER_WORKERS: "10"
+    # Replace keep-policy resources when a release is reinstalled after an external uninstall
+    # (composition-dynamic-controller >= 1.0.2). Off by default; Helm replace can fail on
+    # immutable fields and can drop values the chart does not render.
+    COMPOSITION_CONTROLLER_HELM_FORCE: "false"
